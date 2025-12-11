@@ -1,0 +1,97 @@
+/* ===== MODERN AQI PROJECT ENHANCEMENTS ===== */
+
+body {
+    background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+    min-height: 100vh;
+    padding: 2rem 1rem;
+}
+
+/* Main container */
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 20px;
+    padding: 2.5rem;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+}
+
+/* City cards */
+.city-card {
+    background: linear-gradient(to right, #f7fafc, #edf2f7);
+    margin: 1rem 0;
+    padding: 1.5rem;
+    border-radius: 16px;
+    transition: all 0.3s ease;
+    border-left: 5px solid #a8edea;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.city-card:hover {
+    transform: translateX(10px);
+    box-shadow: 0 8px 20px rgba(168, 237, 234, 0.3);
+}
+
+/* AQI indicators */
+.aqi-good {
+    border-left-color: #48bb78 !important;
+}
+
+.aqi-moderate {
+    border-left-color: #ecc94b !important;
+}
+
+.aqi-unhealthy {
+    border-left-color: #f56565 !important;
+}
+
+/* Headings */
+h1 {
+    font-size: 2.5rem;
+    text-align: center;
+    background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 2rem;
+}
+
+h2, h3 {
+    color: #2d3748;
+    margin-top: 1.5rem;
+}
+
+/* Links */
+a {
+    color: #4299e1;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+a:hover {
+    color: #2b6cb0;
+    transform: translateX(3px);
+    display: inline-block;
+}
+
+/* Charts */
+canvas {
+    max-height: 400px !important;
+    margin: 2rem auto;
+    display: block;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    body {
+        padding: 1rem 0.5rem;
+    }
+    
+    main {
+        padding: 1.5rem;
+        border-radius: 15px;
+    }
+}
+
+

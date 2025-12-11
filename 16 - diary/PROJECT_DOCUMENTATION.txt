@@ -1,0 +1,46 @@
+PHP DIARY - ПЕРСОНАЛЬНИЙ ЩОДЕННИК
+----
+Веб-застосунок для ведення щоденника з підтримкою текстових записів, дат 
+та зображень. Робота з MySQL базою даних.
+
+ФУНКЦІЇ
+-------
+- Перегляд записів з датою, заголовком, текстом
+- Створення записів через форму
+- Завантаження зображень з автоматичним масштабуванням до 400px
+- Пагінація (3 записи на сторінку)
+- XSS захист та PDO prepared statements
+
+СТРУКТУРА
+---------
+src/
+  index.php             - Головна сторінка
+  form.php              - Форма створення
+  uploads/              - Завантажені зображення
+  inc/db-connect.inc.php - Підключення до БД
+  inc/functions.inc.php  - Функція e()
+  views/                - Шаблони header/footer
+  styles/               - CSS
+
+БАЗА ДАНИХ
+----------
+Таблиця: entries
+Поля:
+  id          INT PRIMARY KEY AUTO_INCREMENT
+  title       VARCHAR(255) NOT NULL
+  date        DATE NOT NULL
+  message     LONGTEXT NOT NULL
+  image       VARCHAR(255) NULL
+  created_at  TIMESTAMP
+
+База: diary
+Користувач: root
+Кодування: utf8mb4
+
+ОБРОБКА ЗОБРАЖЕНЬ
+-----------------
+- Перевірка типу через getimagesize()
+- Унікальні імена з timestamp
+- Масштабування через GD library (imagecreatetruecolor, imagecopyresampled)
+- Збереження в uploads/
+

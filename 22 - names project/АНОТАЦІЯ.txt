@@ -1,0 +1,42 @@
+NAME EXPLORER - ДОСЛІДНИК ІМЕН
+
+Веб-додаток для дослідження популярності імен. MVC архітектура, пагінація, 
+робота з великими наборами даних.
+
+ФУНКЦІЇ
+-------
+- Топ-10 найпопулярніших імен
+- Навігація за 26 літерами алфавіту
+- Перегляд імен по літері з пагінацією (15 на сторінку)
+- Детальна історична інформація про ім'я по роках
+
+СТРУКТУРА MVC
+-------------
+program/
+  index.php             - Контролер головної сторінки
+  char.php              - Контролер літери
+  name.php              - Контролер імені
+  inc/names.inc.php     - Модель (робота з БД)
+  views/pages/          - В'ю файли
+  views/layouts/        - Layout шаблон
+  styles/               - CSS
+
+БАЗА ДАНИХ
+----------
+Таблиця: names
+Поля:
+  id      INT PRIMARY KEY AUTO_INCREMENT
+  name    VARCHAR(100) NOT NULL
+  year    YEAR NOT NULL
+  count   INT NOT NULL
+
+Індекси: idx_name (name), idx_year (year)
+База: names
+Користувач: names або root
+Кодування: utf8mb4
+
+SQL ЗАПИТИ
+----------
+Топ-10: SELECT name, SUM(count) as total FROM names GROUP BY name ORDER BY total DESC LIMIT 10
+По літері: SELECT DISTINCT name FROM names WHERE name LIKE 'A%' ORDER BY name
+Історія: SELECT year, count FROM names WHERE name = :name ORDER BY year

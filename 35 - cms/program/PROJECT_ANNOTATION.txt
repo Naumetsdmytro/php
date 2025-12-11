@@ -1,0 +1,113 @@
+MINI CMS - СИСТЕМА УПРАВЛІННЯ КОНТЕНТОМ
+
+ЗАПУСК
+------
+cd "35 - cms/program"
+php -S localhost:8008
+Браузер: http://localhost:8008/index.php?route=page&slug=home (публічна)
+         http://localhost:8008/index.php?route=admin (адмін-панель)
+
+Логін: admin
+Пароль: admin123
+
+ОПИС
+----
+Повнофункціональна мікро-CMS з адмін-панеллю, аутентифікацією, CRUD для сторінок, 
+CSRF захистом. MVC, IoC контейнер, Repository Pattern.
+
+ФУНКЦІЇ
+-------
+Публічна частина:
+- Перегляд сторінок по slug
+- SEO-дружні URL
+- 404 сторінка
+
+Аутентифікація:
+- Логін через password_verify()
+- Сесії для збереження стану
+- Logout
+
+Адмін-панель:
+- Список сторінок
+- Створення/редагування/видалення
+- Доступ тільки для авторизованих
+
+Безпека:
+- CSRF токени
+- Prepared statements
+- Password hashing (bcrypt)
+- XSS захист
+
+СТРУКТУРА
+---------
+program/
+  index.php             - Маршрутизація
+  session.php           - Ініціалізація сесій
+  hash.php              - Генератор паролів
+  inc/autoload.inc.php  - Автозавантаження
+  src/Admin/
+    PagesAdminController.php - CRUD контролер
+    Support/AuthService.php  - Авторизація
+  src/Frontend/
+    LoginController.php      - Логін/Логаут
+    PagesController.php      - Перегляд
+    NotFoundController.php   - 404
+  src/Model/PageModel.php    - Модель сторінки
+  src/Repository/PagesRepository.php - Робота з БД
+  src/Support/
+    Container.php            - IoC контейнер
+    CsrfHelper.php           - CSRF захист
+  views/admin/         - Шаблони адміна
+  views/frontend/      - Публічні шаблони
+  styles/              - CSS
+
+БАЗА ДАНИХ
+----------
+Таблиця: pages
+  id          INT PRIMARY KEY AUTO_INCREMENT
+  title       VARCHAR(255) NOT NULL
+  slug        VARCHAR(255) NOT NULL UNIQUE
+  content     LONGTEXT NOT NULL
+  created_at  TIMESTAMP
+  updated_at  TIMESTAMP
+
+Таблиця: users
+  id          INT PRIMARY KEY AUTO_INCREMENT
+  username    VARCHAR(100) NOT NULL UNIQUE
+  password    VARCHAR(255) NOT NULL
+  created_at  TIMESTAMP
+
+База: cms
+Користувач: cms або root
+Кодування: utf8mb4
+
+МАРШРУТИ
+--------
+GET ?route=page&slug={slug}   - Сторінка
+GET ?route=login              - Форма логіну
+POST ?route=login             - Обробка логіну
+GET ?route=logout             - Вихід
+GET ?route=admin              - Список (адмін)
+GET ?route=admin-create       - Форма створення (адмін)
+POST ?route=admin-create      - Збереження
+GET ?route=admin-edit&id={id} - Форма редагування (адмін)
+POST ?route=admin-edit        - Збереження змін
+POST ?route=admin-delete      - Видалення
+
+ПАТТЕРНИ
+--------
+MVC - Model-View-Controller
+IoC - Inversion of Control Container
+Repository - Абстракція роботи з БД
+Service Layer - Бізнес-логіка
+
+CSRF ЗАХИСТ
+-----------
+CsrfHelper::generateToken() - створення
+CsrfHelper::validate() - перевірка при POST
+Автоматична регенерація після валідації
+
+PASSWORD HASHING
+----------------
+password_hash($pass, PASSWORD_BCRYPT) - створення хешу
+password_verify($pass, $hash) - перевірка

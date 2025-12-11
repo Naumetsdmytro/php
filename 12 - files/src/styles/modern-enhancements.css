@@ -1,0 +1,84 @@
+/* ===== MODERN FILES PROJECT ENHANCEMENTS ===== */
+
+body {
+    background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+    min-height: 100vh;
+    padding: 2rem 1rem;
+}
+
+/* Main container */
+main {
+    max-width: 1000px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 20px;
+    padding: 2.5rem;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+}
+
+/* File list */
+.file-item {
+    background: linear-gradient(to right, #fff5f0, #ffebe3);
+    margin: 1rem 0;
+    padding: 1.5rem;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    border-left: 4px solid #fcb69f;
+}
+
+.file-item:hover {
+    transform: translateX(8px);
+    box-shadow: 0 4px 12px rgba(252, 182, 159, 0.3);
+}
+
+/* Headings */
+h1 {
+    font-size: 2.5rem;
+    text-align: center;
+    background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 2rem;
+}
+
+h2, h3 {
+    color: #2d3748;
+    margin-top: 1.5rem;
+}
+
+/* Pre/Code blocks */
+pre, code {
+    background: #2d3748;
+    color: #fff;
+    padding: 1.5rem;
+    border-radius: 12px;
+    overflow-x: auto;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+code {
+    padding: 0.25rem 0.5rem;
+    display: inline;
+}
+
+/* Images */
+img {
+    max-width: 100%;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    margin: 1rem 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    body {
+        padding: 1rem 0.5rem;
+    }
+    
+    main {
+        padding: 1.5rem;
+    }
+}
+
+

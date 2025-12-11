@@ -1,0 +1,182 @@
+/* ===== MODERN CITIES PROJECT STYLES ===== */
+
+body {
+    background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+    min-height: 100vh;
+    padding: 2rem 1rem;
+}
+
+/* Active link styling */
+a.active,
+a.active:visited {
+    background: var(--accent);
+    color: white !important;
+    font-weight: 600;
+}
+
+/* Main content */
+main {
+    background: white;
+    border-radius: 20px;
+    padding: 2.5rem;
+    margin: 0 auto;
+    max-width: 1200px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+}
+
+/* City cards / list items */
+.city-item, article {
+    background: linear-gradient(to right, #f7fafc, #edf2f7);
+    margin: 1rem 0;
+    padding: 1.5rem;
+    border-radius: 16px;
+    transition: all 0.3s ease;
+    border-left: 5px solid #43e97b;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.city-item:hover, article:hover {
+    transform: translateX(10px);
+    box-shadow: 0 8px 20px rgba(67, 233, 123, 0.2);
+    border-left-color: #38f9d7;
+}
+
+/* City links */
+.city-item a {
+    text-decoration: none;
+    color: #2d3748;
+    font-weight: 600;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.city-item a:hover {
+    color: #43e97b;
+}
+
+/* Country flags */
+.flag {
+    font-size: 2rem;
+    display: inline-block;
+}
+
+/* Table styling */
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: hidden;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    margin: 1.5rem 0;
+}
+
+table thead {
+    background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+    color: white;
+}
+
+table th {
+    padding: 1.25rem;
+    text-align: left;
+    font-weight: 600;
+    font-size: 1.05rem;
+}
+
+table td {
+    padding: 1.25rem;
+    border-bottom: 1px solid #e2e8f0;
+    color: #4a5568;
+}
+
+table tbody tr {
+    background: white;
+    transition: all 0.2s ease;
+}
+
+table tbody tr:hover {
+    background: #f7fafc;
+}
+
+/* Buttons */
+button, .button, input[type="submit"] {
+    background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+    color: white;
+    border: none;
+    padding: 0.875rem 2rem;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(67, 233, 123, 0.3);
+}
+
+button:hover, .button:hover, input[type="submit"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(67, 233, 123, 0.4);
+}
+
+/* Forms */
+input[type="text"],
+input[type="number"],
+select,
+textarea {
+    width: 100%;
+    padding: 0.875rem;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    margin: 0.5rem 0;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: #43e97b;
+    box-shadow: 0 0 0 3px rgba(67, 233, 123, 0.1);
+}
+
+/* Pagination */
+.pagination {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: center;
+    margin-top: 2.5rem;
+}
+
+.pagination a {
+    padding: 0.75rem 1.5rem;
+    background: white;
+    border: 2px solid #43e97b;
+    border-radius: 10px;
+    color: #43e97b;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    font-weight: 600;
+}
+
+.pagination a:hover {
+    background: #43e97b;
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* Headings */
+h1 {
+    font-size: 2.5rem;
+    text-align: center;
+    background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 2rem;
+}
+
+h2, h3 {
+    color: #2d3748;
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+}
